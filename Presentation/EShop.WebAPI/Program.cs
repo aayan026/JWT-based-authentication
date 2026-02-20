@@ -3,6 +3,8 @@ using EShop.Application.Mappers;
 using FluentValidation;
 using EShop.Persistence;
 using EShop.Application.Validations.FluentValidation.Concrete;
+using EShop.Application;
+using MediatR;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +23,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<ProductValidator>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+builder.Services.AddApplicationRegister();
 builder.Services.AddPersistenceRegister(builder.Configuration);
 
 builder.Services.AddControllers()
