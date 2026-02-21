@@ -55,7 +55,7 @@ public static class RegisterService
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<ICategoryService, CategoryService>();
         services.AddScoped<ICustomerService, CustomerService>();
-            services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IOrderService, OrderService>();
 
 
     }
