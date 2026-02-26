@@ -10,5 +10,5 @@ namespace EShop.Application.Behavior.Common.Query.Customer.GetAll;
 
 public class GetAllCustomerResponse
 {
-    public IEnumerable<CustomerDto> Customers { get; set; }
+    public IEnumerable<AppUserDto> Customers { get; set; }
 }

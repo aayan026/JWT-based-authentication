@@ -2,7 +2,7 @@
 
 namespace EShop.Domain.Entities.Concretes;
 
-public class Order : IBaseEntity
+public class Order : BaseEntity
 {
     public string? OrderNumber { get; set; }
     public DateTime OrderDate { get; set; }
@@ -12,5 +12,5 @@ public class Order : IBaseEntity
     // Customer
     public int CustomerId { get; set; }
 
-    public virtual Customer? Customer { get; set; }
+    public virtual AppUser? Customer { get; set; }
 }

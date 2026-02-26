@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace EShop.Application.Mappers.DTOS.Customer;
 
-public class CustomerDto
+public class AppUserDto
 {
     public int Id { get; set; }
     public string Name { get; set; }

@@ -2,7 +2,7 @@
 
 namespace EShop.Domain.Entities.Abstracts;
 
-public abstract class IBaseEntity : Common.IBaseEntity
+public abstract class BaseEntity : Common.IBaseEntity
 {
     public int Id { get; set; }
     public DateTime CreatedAt { get; set; }

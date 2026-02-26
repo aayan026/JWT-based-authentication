@@ -11,9 +11,9 @@ namespace EShop.Application.Behavior.Common.Query.Customer.GetAll;
 
 public class GetAllCustomerHandler : IRequestHandler<GetAllCustomerRequest, GetAllCustomerResponse>
 {
-    private readonly ICustomerService _customerService;
+    private readonly IAppUserService _customerService;
 
-    public GetAllCustomerHandler(ICustomerService customerService)
+    public GetAllCustomerHandler(IAppUserService customerService)
     {
         _customerService = customerService;
     }

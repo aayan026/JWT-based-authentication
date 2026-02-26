@@ -10,20 +10,20 @@ using FluentValidation;
 
 namespace EShop.Persistence.Services.Concretes;
 
-public class CustomerService : ICustomerService
+public class CustomerService : IAppUserService
 {
-    private readonly ICustomerReadRepository _customerReadRepository;
-    private readonly ICustomerWriteRepository _customerWriteRepository;
+    private readonly IAppUserReadRepository _customerReadRepository;
+    private readonly IAppUserWriteRepository _customerWriteRepository;
     private readonly IMapper _mapper;
 
-    public CustomerService(ICustomerReadRepository customerReadRepository, ICustomerWriteRepository customerWriteRepository, IMapper mapper)
+    public CustomerService(IAppUserReadRepository customerReadRepository, IAppUserWriteRepository customerWriteRepository, IMapper mapper)
     {
         _customerReadRepository = customerReadRepository;
         _customerWriteRepository = customerWriteRepository;
         _mapper = mapper;
     }
 
-    public async Task<Response<bool>> AddAsync(CreateCustomerDto model)
+    public async Task<Response<bool>> AddAsync(CreateAppUserDto model)
     {
         var all = await _customerReadRepository.GetAllAsync();
         var isExist = all.FirstOrDefault(x => x.Email == model.Email);
@@ -38,7 +38,7 @@ public class CustomerService : ICustomerService
             };
         }
 
-        var newCustomer = new Customer
+        var newCustomer = new AppUser
         {
             Name = model.Name,
             Surname = model.Surname,
@@ -64,7 +64,7 @@ public class CustomerService : ICustomerService
         await _customerWriteRepository.AddAsync(newCustomer);
         await _customerWriteRepository.SaveChangeAsync();
 
-        var dto = _mapper.Map<CustomerDto>(newCustomer);
+        var dto = _mapper.Map<AppUserDto>(newCustomer);
 
 
         return new Response<bool>
@@ -100,7 +100,7 @@ public class CustomerService : ICustomerService
         };
     }
 
-    public async Task<IEnumerable<CustomerDto>> GetAllAsync(PaginationDTO model)
+    public async Task<IEnumerable<AppUserDto>> GetAllAsync(PaginationDTO model)
     {
         var customers = await _customerReadRepository.GetAllAsync();
 
@@ -109,22 +109,22 @@ public class CustomerService : ICustomerService
             .Take(model.PageSize)
             .ToList();
 
-        return _mapper.Map<List<CustomerDto>>(paginated);
+        return _mapper.Map<List<AppUserDto>>(paginated);
     }
 
-    public async Task<CustomerDto> GetByIdAsync(int id)
+    public async Task<AppUserDto> GetByIdAsync(int id)
     {
         var customer = await _customerReadRepository.GetByIdAsync(id);
-        return _mapper.Map<CustomerDto>(customer);
+        return _mapper.Map<AppUserDto>(customer);
     }
 
-    public async Task<List<CustomerDto>> GetCustomerWithOrders()
+    public async Task<List<AppUserDto>> GetCustomerWithOrders()
     {
         var customers = await _customerReadRepository.GetCustomerWithOrders();
-        return _mapper.Map<List<CustomerDto>>(customers);
+        return _mapper.Map<List<AppUserDto>>(customers);
     }
 
-    public async Task<Response<bool>> UpdateAsync(int id, CreateCustomerDto model)
+    public async Task<Response<bool>> UpdateAsync(int id, CreateAppUserDto model)
     {
         var customer = await _customerReadRepository.GetByIdAsync(id);
 
@@ -160,7 +160,7 @@ public class CustomerService : ICustomerService
         await _customerWriteRepository.Update(customer);
         await _customerWriteRepository.SaveChangeAsync();
 
-        var dto = _mapper.Map<CustomerDto>(customer);
+        var dto = _mapper.Map<AppUserDto>(customer);
 
         return new Response<bool>
         {

@@ -21,13 +21,13 @@ namespace EShop.Application.Mappers
             CreateMap<AddCategoryDto, Category>();
             CreateMap<AddProductDto, Product>();
             CreateMap<CreateOrderDto, Order>();
-            CreateMap<CreateCustomerDto, Customer>();
+            CreateMap<CreateAppUserDto, AppUser>();
             //birinci yazdigimiz class ikinci yazdigimiz classa map olunur
             //get
             CreateMap<Category, CategoryDto>();
             CreateMap<Product, ProductDto>();
             CreateMap<Order, OrderDto>();
-            CreateMap<Customer, CustomerDto>();
+            CreateMap<AppUser, AppUserDto>();
 
         }
     }

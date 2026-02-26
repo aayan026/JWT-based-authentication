@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 [ApiController]
 public class CustomerController : ControllerBase
 {
-    private readonly ICustomerService _customerService;
+    private readonly IAppUserService _customerService;
 
-    public CustomerController(ICustomerService customerService)
+    public CustomerController(IAppUserService customerService)
     {
         _customerService = customerService;
     }
@@ -27,7 +27,7 @@ public class CustomerController : ControllerBase
         => Ok(await _customerService.GetCustomerWithOrders());
 
     [HttpPost]
-    public async Task<IActionResult> Add([FromBody] CreateCustomerDto model)
+    public async Task<IActionResult> Add([FromBody] CreateAppUserDto model)
     {
         if (!ModelState.IsValid) 
             return BadRequest(ModelState);
@@ -37,7 +37,7 @@ public class CustomerController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> Update([FromRoute] int id, [FromBody] CreateCustomerDto model)
+    public async Task<IActionResult> Update([FromRoute] int id, [FromBody] CreateAppUserDto model)
     {
         var result = await _customerService.UpdateAsync(id, model);
         return result.Success ? Ok(result) : BadRequest(result);

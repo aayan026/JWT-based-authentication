@@ -2,7 +2,7 @@
 
 namespace EShop.Domain.Entities.Concretes;
 
-public class Category : IBaseEntity
+public class Category : BaseEntity
 {
     public string? Name { get; set; }
     public string? Description { get; set; }

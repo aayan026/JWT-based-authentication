@@ -35,14 +35,15 @@ public static class RegisterService
         // Read
         services.AddScoped<IOrderReadRepository, OrderReadRepository>();
         services.AddScoped<ICategoryReadRepository, CategoryReadRepository>();
-        services.AddScoped<ICustomerReadRepository, CustomerReadRepository>();
+        services.AddScoped<IAppUserReadRepository, AppUserReadRepository>();
         services.AddScoped<IProductReadRepository, ProductReadRepository>();
 
         // Write
         services.AddScoped<IOrderWriteRepository, OrderWriteRepository>();
         services.AddScoped<ICategoryWriteRepository, CategoryWriteRepository>();
-        services.AddScoped<ICustomerWriteRepository, CustomerWriteRepository>();
+        services.AddScoped<IAppUserWriteRepository, AppUserWriteRepository>();
         services.AddScoped<IProductWriteRepository, ProductWriteRepository>();
+
 
         services.AddAutoMapper(typeof(MappingProfile));
 
@@ -54,9 +55,8 @@ public static class RegisterService
         // 
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<ICategoryService, CategoryService>();
-        services.AddScoped<ICustomerService, CustomerService>();
+        services.AddScoped<IAppUserService, CustomerService>();
         services.AddScoped<IOrderService, OrderService>();
-
-
+        services.AddScoped<IAuthService, AuthService>();
     }
 }

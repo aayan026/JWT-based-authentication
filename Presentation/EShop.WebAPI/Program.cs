@@ -1,9 +1,10 @@
 using AutoMapper;
-using EShop.Application.Mappers;
-using FluentValidation;
-using EShop.Persistence;
-using EShop.Application.Validations.FluentValidation.Concrete;
 using EShop.Application;
+using EShop.Application.Mappers;
+using EShop.Application.Validations.FluentValidation.Concrete;
+using EShop.Infrastructure;
+using EShop.Persistence;
+using FluentValidation;
 using MediatR;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,6 +25,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddApplicationRegister();
+builder.Services.AddInfrastructureRegister(builder.Configuration);
 builder.Services.AddPersistenceRegister(builder.Configuration);
 
 builder.Services.AddControllers()
@@ -32,6 +34,10 @@ builder.Services.AddControllers()
     options.JsonSerializerOptions.ReferenceHandler =
         System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
 });
+
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -43,6 +49,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

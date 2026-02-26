@@ -1,6 +1,6 @@
 ﻿namespace EShop.Application.Mappers.DTOS.Customer
 {
-    public class CreateCustomerDto
+    public class CreateAppUserDto
     {
         public string? Name { get; set; }
         public string? Surname { get; set; }

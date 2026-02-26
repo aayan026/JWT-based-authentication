@@ -14,11 +14,11 @@ public class OrderService : IOrderService
 {
     private readonly IOrderReadRepository _orderReadRepository;
     private readonly IOrderWriteRepository _orderWriteRepository;
-    private readonly ICustomerReadRepository _customerReadRepository;
+    private readonly IAppUserReadRepository _customerReadRepository;
 
     private readonly IMapper _mapper;
 
-    public OrderService(IOrderReadRepository orderReadRepository,IOrderWriteRepository orderWriteRepository,ICustomerReadRepository customerReadRepository,IMapper mapper)
+    public OrderService(IOrderReadRepository orderReadRepository,IOrderWriteRepository orderWriteRepository,IAppUserReadRepository customerReadRepository,IMapper mapper)
     {
         _orderReadRepository = orderReadRepository;
         _orderWriteRepository = orderWriteRepository;
